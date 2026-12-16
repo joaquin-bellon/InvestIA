@@ -16,6 +16,21 @@ public class Usuario {
 
     }
 
+
+    public static String resumen(String texto) {
+		try {
+			byte[] bytes = MessageDigest.getInstance("SHA-256").digest(texto.getBytes(StandardCharsets.UTF_8));
+			StringBuilder sb = new StringBuilder();
+			for (byte b : bytes) {
+				sb.append(String.format("%02x", b));
+			}
+			return sb.toString();
+		} catch (NoSuchAlgorithmException e) {
+			return "";
+		}
+	}
+
+
     public int getIdUsuario() {
         return idUsuario;
     }
@@ -47,6 +62,4 @@ public class Usuario {
     public void setFechaRegistro(Date fechaRegistro) {
         this.fechaRegistro = fechaRegistro;
     }
-    
-    
 }
