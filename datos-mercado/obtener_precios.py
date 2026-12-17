@@ -4,12 +4,14 @@ import numpy as np
 import sys
 import json
 
+class TickerNoEncontrado(Exception):
+    pass
 
 def datos_superior(tickerString):
     df = yf.Ticker(tickerString)
     info = df.info
     if info.get("regularMarketPrice") is None:
-        raise ValueError(f"Ticker no encontrado: {tickerString}")
+        raise TickerNoEncontrado(f"Ticker no encontrado: {tickerString}")
     ticker = info.get("symbol")
     ultimoPrecio = info.get("regularMarketPrice")
     porcentajeCambio = info.get("regularMarketChangePercent")
@@ -22,7 +24,7 @@ def datos_superior(tickerString):
 def datos_panel(tickerString):
     info = yf.Ticker(tickerString).info
     if info.get("regularMarketPrice") is None:
-        raise ValueError(f"Ticker no encontrado: {tickerString}")
+        raise TickerNoEncontrado(f"Ticker no encontrado: {tickerString}")
 
     precio = info.get("regularMarketPrice")
     minimo52 = info.get("fiftyTwoWeekLow")
@@ -143,7 +145,7 @@ def datos_cartera(tickerString):
     df = yf.Ticker(tickerString)
     info = df.info
     if info.get("regularMarketPrice") is None:
-        raise ValueError(f"Ticker no encontrado: {tickerString}")
+        raise TickerNoEncontrado(f"Ticker no encontrado: {tickerString}")
     ticker = info.get("symbol")
     ultimoPrecio = info.get("regularMarketPrice")
     porcentajeCambio = info.get("regularMarketChangePercent")
@@ -160,9 +162,9 @@ def datos_historico(tickerString, periodo, intervalo):
     historial = df.history(period=periodo, interval=intervalo)
     historial = historial.dropna(subset=["Close"])
     if historial.empty:
-        raise ValueError(f"Sin datos para {tickerString} ({periodo}, {intervalo})")
+        raise TickerNoEncontrado(f"Ticker no encontrado: {tickerString}")
     if intervalo.endswith("m") or intervalo.endswith("h"):
-        historial["time"]= historial.index.astype("int64")//10**9
+        historial["time"]= historial.index.as_unit("s").astype("int64")
     else:
         historial["time"] = historial.index.strftime('%Y-%m-%d')
 
@@ -188,6 +190,12 @@ try:
         raise ValueError(f"Tipo de dato no válido: {tipoDato}")
 
     json.dump(datos, sys.stdout, indent=4, ensure_ascii=False, allow_nan=False)
+
+
+except TickerNoEncontrado as error:
+    json.dump({"error":str(error)}, sys.stdout,ensure_ascii=False)
+    sys.exit(3)
+
 except Exception as error:
     json.dump({"error": str(error)}, sys.stdout, ensure_ascii=False)
     sys.exit(1)
