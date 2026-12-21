@@ -7,20 +7,6 @@ import json
 class TickerNoEncontrado(Exception):
     pass
 
-def datos_superior(tickerString):
-    df = yf.Ticker(tickerString)
-    info = df.info
-    if info.get("regularMarketPrice") is None:
-        raise TickerNoEncontrado(f"Ticker no encontrado: {tickerString}")
-    ticker = info.get("symbol")
-    ultimoPrecio = info.get("regularMarketPrice")
-    porcentajeCambio = info.get("regularMarketChangePercent")
-    return {
-        "ticker": ticker,
-        "ultimoPrecio": ultimoPrecio,
-        "porcentajeCambio": porcentajeCambio
-    }
-
 def datos_panel(tickerString):
     info = yf.Ticker(tickerString).info
     if info.get("regularMarketPrice") is None:
@@ -140,23 +126,6 @@ def datos_tecnicos(tickerString):
         "correlacionSP500": round(float(rentabilidades.corr(rentabilidadesIndice)), 2),
     }
 
-
-def datos_cartera(tickerString):
-    df = yf.Ticker(tickerString)
-    info = df.info
-    if info.get("regularMarketPrice") is None:
-        raise TickerNoEncontrado(f"Ticker no encontrado: {tickerString}")
-    ticker = info.get("symbol")
-    ultimoPrecio = info.get("regularMarketPrice")
-    porcentajeCambio = info.get("regularMarketChangePercent")
-    dividend = info.get("dividendRate")
-    return {
-        "ticker": ticker,
-        "ultimoPrecio": ultimoPrecio,
-        "porcentajeCambio": porcentajeCambio,
-        "dividend": dividend
-    }
-
 def datos_historico(tickerString, periodo, intervalo):
     df = yf.Ticker(tickerString)
     historial = df.history(period=periodo, interval=intervalo)
@@ -176,14 +145,10 @@ try:
     tipoDato = sys.argv[1]
     tickerString = sys.argv[2]
 
-    if tipoDato == "superior":
-        datos = datos_superior(tickerString)
-    elif tipoDato == "historico":
+    if tipoDato == "historico":
         periodo = sys.argv[3]
         intervalo = sys.argv[4]
         datos = datos_historico(tickerString, periodo, intervalo)
-    elif tipoDato == "cartera":
-        datos = datos_cartera(tickerString)
     elif tipoDato == "panel":
         datos = datos_panel(tickerString)
     else:

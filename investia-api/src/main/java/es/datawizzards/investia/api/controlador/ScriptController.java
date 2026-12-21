@@ -6,19 +6,23 @@ import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 import es.datawizzards.investia.api.mercado.ScriptService;
+import es.datawizzards.investia.api.mercado.YahooFinanceService;
 import tools.jackson.databind.JsonNode;
 
 @RestController
+@RequestMapping("/datosMercado")
 public class ScriptController {
     private final ScriptService scriptService;
     private final Map<String, String> intervaloPorPeriodo;
+    private final YahooFinanceService yahooFinanceService;
 
-    public ScriptController(ScriptService scriptService) {
+    public ScriptController(ScriptService scriptService, YahooFinanceService yahooFinanceService) {
         this.scriptService = scriptService;
         this.intervaloPorPeriodo = Map.of(
         "1d", "5m",
@@ -26,19 +30,20 @@ public class ScriptController {
         "1mo", "1d",
         "1y", "1d",
         "max", "1mo");
+        
+        this.yahooFinanceService = yahooFinanceService;
+
         }
+        
 
     @GetMapping("/superior")
     public JsonNode ejecutarSuperior (@RequestParam(required = true) String ticker) {
         if (ticker.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"El ticker no puede estar vacio");
         }
+        JsonNode json = yahooFinanceService.obtenerPrecioIntradia(ticker);
 
-        ArrayList<String> argumentos = new ArrayList<String>(List.of(
-             "superior",
-            ticker
-        ));
-        JsonNode json= scriptService.ejecutar(argumentos);
+        
         return json;
         
     }
@@ -62,11 +67,7 @@ public class ScriptController {
         if (ticker.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"El ticker no puede estar vacio");
         }
-        ArrayList<String> argumentos = new ArrayList<String>(List.of(
-             "cartera",
-            ticker
-        ));
-        JsonNode json= scriptService.ejecutar(argumentos);
+       JsonNode json = yahooFinanceService.obtenerDatosCartera(ticker);
         return json;
         
     }
