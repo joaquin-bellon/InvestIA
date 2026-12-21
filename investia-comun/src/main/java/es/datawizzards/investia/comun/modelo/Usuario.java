@@ -1,11 +1,22 @@
+package es.datawizzards.investia.comun.modelo;
+import jakarta.persistence.*;
+import java.time.LocalDate;
+@Entity
+@Table(name = "USUARIO")
 public class Usuario {
 
-    private int idUsuario;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ID_USUARIO")
+    private Integer idUsuario;
+    @Column(name = "NOMBRE")
     private String nombre;
+    @Column(name = "CONTRASENIA")   
     private String contrasenia;
-    private Date fechaRegistro;
+    @Column(name = "FECHA_REGISTRO")
+    private LocalDate fechaRegistro;
     
-    public Usuario(int idUsuario, String nombre, String contrasenia, Date fechaRegistro) {
+    public Usuario(Integer idUsuario, String nombre, String contrasenia, LocalDate fechaRegistro) {
         this.idUsuario = idUsuario;
         this.nombre = nombre;
         this.contrasenia = contrasenia;
@@ -16,26 +27,11 @@ public class Usuario {
 
     }
 
-
-    public static String resumen(String texto) {
-		try {
-			byte[] bytes = MessageDigest.getInstance("SHA-256").digest(texto.getBytes(StandardCharsets.UTF_8));
-			StringBuilder sb = new StringBuilder();
-			for (byte b : bytes) {
-				sb.append(String.format("%02x", b));
-			}
-			return sb.toString();
-		} catch (NoSuchAlgorithmException e) {
-			return "";
-		}
-	}
-
-
-    public int getIdUsuario() {
+    public Integer getIdUsuario() {
         return idUsuario;
     }
 
-    public void setIdUsuario(int idUsuario) {
+    public void setIdUsuario(Integer idUsuario) {
         this.idUsuario = idUsuario;
     }
 
@@ -55,11 +51,11 @@ public class Usuario {
         this.contrasenia = contrasenia;
     }
 
-    public Date getFechaRegistro() {
+    public LocalDate getFechaRegistro() {
         return fechaRegistro;
     }
 
-    public void setFechaRegistro(Date fechaRegistro) {
+    public void setFechaRegistro(LocalDate fechaRegistro) {
         this.fechaRegistro = fechaRegistro;
     }
 }

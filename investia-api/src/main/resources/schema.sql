@@ -17,8 +17,8 @@ CONSTRAINT PK_ACTIVO PRIMARY KEY (ID_ACTIVO)
 
 CREATE TABLE IF NOT EXISTS POSICION_CARTERA(
 ID_POSICION INT NOT NULL AUTO_INCREMENT,          -- Integer
-ID_USUARIO INT NOT NULL,                          -- Integer
-ID_ACTIVO INT NOT NULL,                           -- Integer
+ID_USUARIO INT NOT NULL,                          -- Usuario
+ID_ACTIVO INT NOT NULL,                           -- Activo financiero
 CANTIDAD DECIMAL(18, 4) NOT NULL,                 -- java.math.BigDecimal
 PRECIO_COMPRA DECIMAL(18, 4) NOT NULL,            -- java.math.BigDecimal
 PRECIO_SALIDA DECIMAL(18, 4) NULL,                -- java.math.BigDecimal (null si sigue abierta)
@@ -41,7 +41,7 @@ CONSTRAINT FK_TESIS_POSICION FOREIGN KEY (ID_POSICION) REFERENCES POSICION_CARTE
 
 CREATE TABLE IF NOT EXISTS EVALUACION_TESIS(
 ID_EVALUACION INT NOT NULL AUTO_INCREMENT,        -- Integer
-ID_TESIS INT NOT NULL,                            -- Integer
+ID_TESIS INT NOT NULL,                            -- Tesis
 PUNTUACION DOUBLE NOT NULL,                       -- Double
 MODELO VARCHAR(100) NOT NULL,                     -- String
 FECHA_EVALUACION DATE NOT NULL,                   -- java.time.LocalDate
