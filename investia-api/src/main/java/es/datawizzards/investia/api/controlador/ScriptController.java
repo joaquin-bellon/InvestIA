@@ -1,0 +1,95 @@
+package es.datawizzards.investia.api.controlador;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+
+import es.datawizzards.investia.api.mercado.ScriptService;
+import tools.jackson.databind.JsonNode;
+
+@RestController
+public class ScriptController {
+    private final ScriptService scriptService;
+    private final Map<String, String> intervaloPorPeriodo;
+
+    public ScriptController(ScriptService scriptService) {
+        this.scriptService = scriptService;
+        this.intervaloPorPeriodo = Map.of(
+        "1d", "5m",
+        "5d", "30m",
+        "1mo", "1d",
+        "1y", "1d",
+        "max", "1mo");
+        }
+
+    @GetMapping("/superior")
+    public JsonNode ejecutarSuperior (@RequestParam(required = true) String ticker) {
+        if (ticker.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"El ticker no puede estar vacio");
+        }
+
+        ArrayList<String> argumentos = new ArrayList<String>(List.of(
+             "superior",
+            ticker
+        ));
+        JsonNode json= scriptService.ejecutar(argumentos);
+        return json;
+        
+    }
+
+    @GetMapping("/panel")
+    public JsonNode ejecutarPanel (@RequestParam(required = true) String ticker) {
+        if (ticker.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"El ticker no puede estar vacio");
+        }
+        ArrayList<String> argumentos = new ArrayList<String>(List.of(
+             "panel",
+            ticker
+        ));
+        JsonNode json= scriptService.ejecutar(argumentos);
+        return json;
+        
+    }
+
+    @GetMapping("/cartera")
+    public JsonNode ejecutarCartera (@RequestParam(required = true) String ticker) {
+        if (ticker.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"El ticker no puede estar vacio");
+        }
+        ArrayList<String> argumentos = new ArrayList<String>(List.of(
+             "cartera",
+            ticker
+        ));
+        JsonNode json= scriptService.ejecutar(argumentos);
+        return json;
+        
+    }
+
+    @GetMapping("/historico")
+    public JsonNode ejecutarHistorico (@RequestParam(required = true) String ticker,
+    @RequestParam(required = true) String periodo) {
+        if (ticker.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"El ticker no puede estar vacio");
+        }
+        if (!intervaloPorPeriodo.containsKey(periodo)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"El periodo no es válido");
+        }
+
+        ArrayList<String> argumentos = new ArrayList<String>(List.of(
+             "historico",
+            ticker,
+            periodo,
+            intervaloPorPeriodo.get(periodo)
+        ));
+        JsonNode json= scriptService.ejecutar(argumentos);
+        return json;
+        
+    }
+    
+}
