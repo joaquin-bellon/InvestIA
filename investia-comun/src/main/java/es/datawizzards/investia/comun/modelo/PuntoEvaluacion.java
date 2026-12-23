@@ -1,6 +1,7 @@
 package es.datawizzards.investia.comun.modelo;
 import jakarta.persistence.*;
 
+
 @Entity
 @Table(name = "PUNTO_EVALUACION")
 public class PuntoEvaluacion {
