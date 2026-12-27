@@ -1,39 +1,29 @@
 package es.datawizzards.investia.escritorio;
 
-import atlantafx.base.theme.PrimerLight;
+import java.io.IOException;
+
+import atlantafx.base.theme.PrimerDark;
 import javafx.application.Application;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class InvestiaApp extends Application {
 
-    private int pulsaciones = 0;
 
     @Override
     public void start(Stage stage) {
-        Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
+        Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
 
-        Label versiones = new Label("Java " + System.getProperty("java.version")
-                + " - JavaFX " + System.getProperty("javafx.version"));
-        Label contador = new Label("Pulsaciones: 0");
-
-        Button boton = new Button("Pulsar");
-        boton.setOnAction(evento -> {
-            pulsaciones++;
-            contador.setText("Pulsaciones: " + pulsaciones);
-        });
-
-        VBox raiz = new VBox(12, versiones, contador, boton);
-        raiz.setAlignment(Pos.CENTER);
-        raiz.setPadding(new Insets(24));
+       FXMLLoader loader = new FXMLLoader(getClass().getResource("fxml/InvestiaApp.fxml"));
 
         stage.setTitle("Hola JavaFX");
-        stage.setScene(new Scene(raiz, 400, 220));
+        stage.setMaximized(true);
+        try {
+            stage.setScene(new Scene(loader.load(), 400, 220));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         stage.show();
     }
 
