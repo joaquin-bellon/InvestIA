@@ -1,4 +1,6 @@
 import yfinance as yf
+yf.config.locale.lang = "es-ES"
+yf.config.locale.region = "ES"
 import pandas as pd
 import numpy as np
 import sys
@@ -8,7 +10,8 @@ class TickerNoEncontrado(Exception):
     pass
 
 def datos_panel(tickerString):
-    info = yf.Ticker(tickerString).info
+    ticker = yf.Ticker(tickerString)
+    info = ticker.info
     if info.get("regularMarketPrice") is None:
         raise TickerNoEncontrado(f"Ticker no encontrado: {tickerString}")
 
@@ -61,7 +64,7 @@ def datos_panel(tickerString):
 
     datos["fundamental"] = {
         "PerFuturo": info.get("forwardPE"),
-        "PEG": info.get("trailingPegRatio"),
+        "PEG": info.get("pegRatio"),
         "P/VC": info.get("priceToBook"),
         "EVEBITDA": info.get("enterpriseToEbitda"),
         "ingresos": info.get("totalRevenue"),
@@ -89,6 +92,19 @@ def datos_panel(tickerString):
         "beta": info.get("beta"),
         **datos_tecnicos(tickerString),
     }
+
+    datos["noticias"] = []
+    noticias = ticker.news
+    for noticiaoriginal in noticias:
+        content = noticiaoriginal.get("content") or {}
+        noticiaNodo = {
+            "titulo": content.get("title"),
+            "resumen": content.get("summary"),
+            "fecha": content.get("pubDate"),
+            "fuente": (content.get("provider") or {}).get("displayName"),
+            "url": (content.get("canonicalUrl") or {}).get("url")
+        }
+        datos["noticias"].append(noticiaNodo)
 
     return datos
 
