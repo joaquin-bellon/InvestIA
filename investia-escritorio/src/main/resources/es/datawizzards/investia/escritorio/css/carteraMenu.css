@@ -1,0 +1,63 @@
+.panel-cartera {
+    -fx-pref-width: 260px;
+    -fx-background-color: #3a3a3a;
+    -fx-background-radius: 14px;
+    -fx-background-insets: 8px;
+    -fx-padding: 20px 18px 20px 18px;
+    -fx-spacing: 12px;
+}
+
+.titulo-cartera {
+    -fx-text-fill: #f0f0f0;
+    -fx-font-size: 16px;
+}
+
+.columnas-cartera {
+    -fx-padding: 6px 0px 2px 0px;
+    -fx-border-color: transparent transparent #6e6e6e transparent;
+    -fx-border-width: 0px 0px 1px 0px;
+}
+
+.columnas-cartera .label {
+    -fx-text-fill: #9a9a9a;
+    -fx-font-size: 12px;
+}
+
+.fila-cartera {
+    -fx-padding: 8px 12px 8px 12px;
+    -fx-spacing: 6px;
+    -fx-border-color: transparent transparent #6e6e6e transparent;
+    -fx-border-width: 0px 0px 1px 0px;
+}
+
+.fila-cartera:hover {
+    -fx-background-color: #4a4744;
+}
+
+.fila-seleccionada,
+.fila-seleccionada:hover {
+    -fx-background-color: #5c5752;
+}
+
+.ticker,
+.precio {
+    -fx-text-fill: #f0f0f0;
+    -fx-font-size: 13px;
+}
+
+.nombre {
+    -fx-text-fill: #c8c8c8;
+    -fx-font-size: 10px;
+}
+
+.cambio {
+    -fx-font-size: 11px;
+}
+
+.cambio-positivo {
+    -fx-text-fill: #3fb950;
+}
+
+.cambio-negativo {
+    -fx-text-fill: #f85149;
+}

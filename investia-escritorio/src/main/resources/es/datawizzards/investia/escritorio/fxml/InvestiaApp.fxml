@@ -7,17 +7,20 @@
 <?import javafx.scene.layout.Region?>
 
 <BorderPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="es.datawizzards.investia.escritorio.controlador.InvestiaAppControlador"
-            prefWidth="-1" prefHeight="-1"
-            stylesheets="@../css/interfazPrincipal.css">
+    xmlns:fx="http://javafx.com/fxml"
+    fx:controller="es.datawizzards.investia.escritorio.controlador.InvestiaAppControlador"
+    stylesheets="@../css/interfazPrincipal.css">
+    <!--
     <top>
         <fx:include source="MenuSuperior.fxml"/>
     </top>
+    -->
     <left>
         <fx:include source="CarteraMenu.fxml"/>
     </left>
+    <!--
     <center>
         <fx:include source="PanelCentral.fxml"/>
     </center>
+    -->
 </BorderPane>
