@@ -83,23 +83,13 @@ public class YahooFinanceService {
         double cambioPorcentual = BigDecimal.valueOf(meta.path("regularMarketChangePercent").asDouble())
         .setScale(2,RoundingMode.HALF_UP).doubleValue();
 
-        double dividendos = 0;
-        int cantidad = 0;
-        
-        JsonNode dividends = events.path("dividends");
-        if (dividends.isObject()) {
-            for(JsonNode div: dividends) {
-                cantidad++;
-                dividendos= div.path("amount").asDouble();
-            }
-        }
-        dividendos = dividendos*cantidad;
+        String nombre = meta.path("longName").asString();
 
         ObjectNode resultado = objectMapper.createObjectNode();
         resultado.put("ticker",ticker);
         resultado.put("precioActual", precioActual);
+        resultado.put("nombre", nombre);
         resultado.put("cambioPorcentual", cambioPorcentual);
-        resultado.put("dividend", dividendos);
         return resultado;
     }
 

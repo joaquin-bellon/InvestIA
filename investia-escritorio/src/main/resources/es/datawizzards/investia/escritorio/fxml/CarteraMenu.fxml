@@ -4,9 +4,11 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ScrollPane?>
 
 <VBox xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
+      fx:controller="es.datawizzards.investia.escritorio.controlador.CarteraMenuControlador"
       styleClass="panel-cartera"
       stylesheets="@../css/carteraMenu.css">
     <HBox styleClass="cabecera-cartera">
@@ -17,54 +19,10 @@
         <Region HBox.hgrow="ALWAYS"/>
         <Label text="Último/Día"/>
     </HBox>
-    <VBox styleClass="lista-cartera">
-        <VBox styleClass="fila-cartera, fila-seleccionada">
-            <HBox>
-                <Label text="AAPL" styleClass="ticker"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Label text="330.24" styleClass="precio"/>
-            </HBox>
-            <HBox>
-                <Label text="Apple Inc." styleClass="nombre"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Label text="(-3.24%)" styleClass="cambio, cambio-negativo"/>
-            </HBox>
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER"  
+            VBox.vgrow="ALWAYS">
+        <VBox fx:id="listaCartera" styleClass="lista-cartera">
+            
         </VBox>
-        <VBox styleClass="fila-cartera">
-            <HBox>
-                <Label text="GOOG" styleClass="ticker"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Label text="340.50" styleClass="precio"/>
-            </HBox>
-            <HBox>
-                <Label text="Alphabet Inc Class C" styleClass="nombre"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Label text="(1.54%)" styleClass="cambio, cambio-positivo"/>
-            </HBox>
-        </VBox>
-        <VBox styleClass="fila-cartera">
-            <HBox>
-                <Label text="PERP" styleClass="ticker"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Label text="58.00" styleClass="precio"/>
-            </HBox>
-            <HBox>
-                <Label text="Pernod Ricard SA" styleClass="nombre"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Label text="(0.23%)" styleClass="cambio, cambio-positivo"/>
-            </HBox>
-        </VBox>
-        <VBox styleClass="fila-cartera">
-            <HBox>
-                <Label text="BTC/USD" styleClass="ticker"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Label text="73,285.39" styleClass="precio"/>
-            </HBox>
-            <HBox>
-                <Label text="Bitcoin US Dollar" styleClass="nombre"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Label text="(-10.03%)" styleClass="cambio, cambio-negativo"/>
-            </HBox>
-        </VBox>
-    </VBox>
+    </ScrollPane>
 </VBox>
