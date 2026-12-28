@@ -6,6 +6,7 @@ import atlantafx.base.theme.PrimerDark;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 public class InvestiaApp extends Application {
@@ -15,12 +16,14 @@ public class InvestiaApp extends Application {
     public void start(Stage stage) {
         Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
 
-       FXMLLoader loader = new FXMLLoader(getClass().getResource("fxml/InvestiaApp.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("fxml/InvestiaApp.fxml"));
+        javafx.geometry.Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
 
-        stage.setTitle("Hola JavaFX");
+        stage.setResizable(true);
+        stage.setTitle("InvestIA - Seguimiento Financiero");
         stage.setMaximized(true);
         try {
-            stage.setScene(new Scene(loader.load(), 400, 220));
+            stage.setScene(new Scene(loader.load(), screenBounds.getWidth(), screenBounds.getHeight()));
         } catch (IOException e) {
             e.printStackTrace();
         }
