@@ -103,4 +103,14 @@ public class YahooFinanceService {
         return resultado;
     }
 
+    public JsonNode obtenerBusqueda(String nombre) {
+        JsonNode root;
+        
+        root = restClient.get()
+            .uri("/v1/finance/search?q={nombre}", nombre)
+            .retrieve()
+            .body(JsonNode.class);
+
+        return (JsonNode) root.path("quotes");
+    }
 }

@@ -1,6 +1,7 @@
 package es.datawizzards.investia.api.controlador;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -14,6 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 import es.datawizzards.investia.api.mercado.ScriptService;
 import es.datawizzards.investia.api.mercado.YahooFinanceService;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ObjectNode;
 
 @RestController
 @RequestMapping("/datosMercado")
@@ -21,6 +23,8 @@ public class ScriptController {
     private final ScriptService scriptService;
     private final Map<String, String> intervaloPorPeriodo;
     private final YahooFinanceService yahooFinanceService;
+
+    private final ArrayList<String> tiposDeActivosPermitidos;
 
     public ScriptController(ScriptService scriptService, YahooFinanceService yahooFinanceService) {
         this.scriptService = scriptService;
@@ -30,6 +34,8 @@ public class ScriptController {
         "1mo", "1d",
         "1y", "1d",
         "max", "1mo");
+
+        this.tiposDeActivosPermitidos = new ArrayList<String>(List.of("EQUITY", "ETF"));
         
         this.yahooFinanceService = yahooFinanceService;
 
@@ -92,5 +98,28 @@ public class ScriptController {
         return json;
         
     }
+
+    @GetMapping("busqueda")
+    public JsonNode hacerBusqueda(@RequestParam String nombre) {
+        if(nombre.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"El nombre no puede estar vacío");
+        }
+        JsonNode json = yahooFinanceService.obtenerBusqueda(nombre);
+        Iterator<JsonNode> iteratorQuotes = json.iterator();
+        while (iteratorQuotes.hasNext()) {
+            JsonNode quote = iteratorQuotes.next();
+            if (!tiposDeActivosPermitidos.contains(quote.path("quoteType").asString())) {
+                iteratorQuotes.remove();
+            }
+            else {
+                ObjectNode quoteObjectNode= (ObjectNode)quote;
+                quoteObjectNode.remove(List.of("exchange", "shortname", "quoteType", 
+                "index", "score", "typeDisp", "sectorDisp", "industry", "industryDisp", "dispSecIndFlag", "isYahooFinance"));
+            }
+                
+        }
+        return json;
+    }
+    
     
 }
