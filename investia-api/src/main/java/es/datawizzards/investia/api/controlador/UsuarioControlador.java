@@ -26,5 +26,10 @@ public class UsuarioControlador {
 	public UsuarioDto registrarUsuario(@RequestBody RegistroDto registro) {
 		return usuarioServicio.registrarUsuario(registro);
 	}
+
+	@PostMapping("/login")
+	public UsuarioDto login(@RequestBody RegistroDto registro) {
+		return usuarioServicio.login(registro);
+	}
 	
 }

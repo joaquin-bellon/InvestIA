@@ -22,18 +22,21 @@ public class UsuarioServicio {
 		this.usuarioRepositorio = usuarioRepositorio;
 	}
 
+	public UsuarioDto login(RegistroDto registro) {
+
+		validarDatosRegistro(registro);
+		Usuario encontrado = usuarioRepositorio.findByNombre(registro.nombre())
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuario o contraseña incorrectos"));
+
+		if (!cifrador.matches(registro.contrasenia(), encontrado.getContrasenia())) {
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuario o contraseña incorrectos");
+		}
+		return convertiraUsuarioDto(encontrado);
+	}
+
 	public UsuarioDto registrarUsuario(RegistroDto registro) {
-		if(registro.nombre() == null || registro.nombre().isBlank()) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El nombre de usuario no puede estar vacío");
-		}
 
-		if(registro.contrasenia() == null || registro.contrasenia().isBlank()) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La contraseña no puede estar vacía");
-		}
-
-		if(registro.nombre().length() > 100) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El nombre de usuario no puede tener más de 100 caracteres");
-		}
+		validarDatosRegistro(registro);
 
 		if (usuarioRepositorio.existsByNombre(registro.nombre())) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "El nombre de usuario ya está en uso");
@@ -46,10 +49,35 @@ public class UsuarioServicio {
 
 		Usuario guardado = usuarioRepositorio.save(usuario);
 
-		UsuarioDto usuarioDto = new UsuarioDto(guardado.getIdUsuario(), guardado.getNombre(),
-				guardado.getFechaRegistro());
-		return usuarioDto;
+		return convertiraUsuarioDto(guardado);
+	}
+
+	private void validarDatosRegistro(RegistroDto registro) {
+		if (registro == null) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Los datos de registro no pueden ser nulos");
+		}
+
+		if (registro.nombre() == null || registro.nombre().isBlank()) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El nombre de usuario no puede estar vacío");
+		}
+
+		if (registro.contrasenia() == null || registro.contrasenia().isBlank()) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La contraseña no puede estar vacía");
+		}
+
+		if (registro.nombre().length() > 100) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					"El nombre de usuario no puede tener más de 100 caracteres");
+		}
 
 	}
 
+	private UsuarioDto convertiraUsuarioDto(Usuario usuario) {
+		return new UsuarioDto(usuario.getIdUsuario(), usuario.getNombre(), usuario.getFechaRegistro());
+	}
+
+	public Usuario buscarPorId(Integer idUsuario) {
+		return usuarioRepositorio.findById(idUsuario)
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
+	}
 }
